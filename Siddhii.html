@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sri Siddhi Caterers</title>
+  <style>
+    /* ===== Global Styles ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      background: #fff;
+      color: #333;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    /* ===== Navbar ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #940404;
+      padding: 1rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: 0.4s;
+    }
+
+    nav h1 {
+      color: #ff9800;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      font-weight: 500;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    nav ul li a:hover {
+      color: #ff9800;
+    }
+
+    /* ===== Section Defaults ===== */
+    section {
+      width: 100%;
+      min-height: 100vh; /* ✅ full page height */
+      padding: 100px 20px;
+      display: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #ff9800;
+      font-size: 2.2rem;
+      font-weight: 800;
+    }
+
+    /* ===== Hero ===== */
+    header {
+      height: 100vh;
+      background: url('firstb.png') no-repeat center/cover;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      padding: 0 20px;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+
+    header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    header img {
+      width: 620px;
+      max-width: 80%;
+      margin-bottom: 20px;
+    }
+
+    header h2 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      background: #ff9800;
+      border: none;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #e68900;
+    }
+
+    /* ===== About ===== */
+    #about {
+      background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+                  url('2ndb.png') no-repeat center/cover;
+      text-align: center;
+      color: #333;
+    }
+
+    #about p {
+      max-width: 850px;
+      margin: 20px auto;
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
+
+    #about .features {
+      max-width: 1000px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      font-weight: 600;
+    }
+
+    .feature-box {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 25px;
+      border-radius: 15px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      transition: 0.3s;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-5px);
+    }
+
+    /* ===== Services ===== */
+    #services {
+      background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+                  url('services-bg.png') no-repeat center/cover;
+      text-align: center;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card h3 {
+      margin-top: 15px;
+      color: #444;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    /* ===== Menu ===== */
+    #menu {
+      background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+                  url('Menu.png') no-repeat center/cover;
+      text-align: center;
+      color: #333;
+    }
+
+    #menu .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 40px auto;
+    }
+
+    .menu-item {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+    }
+
+    .menu-item:hover {
+      transform: scale(1.05);
+    }
+
+    /* ===== Why Us ===== */
+    #why {
+      background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+                  url('whyus-bg.png') no-repeat center/cover;
+      text-align: center;
+    }
+
+    #why p {
+      max-width: 850px;
+      margin: auto;
+      font-size: 1.2rem;
+      line-height: 1.7;
+    }
+
+
+    /* ===== Contact ===== */
+    #contact {
+      background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+                  url('contact-bg.png') no-repeat center/cover;
+      text-align: center;
+    }
+
+    #contact p {
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .contact-numbers {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #ff9800;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                  url('footer-bg.png') no-repeat center/cover;
+      color: white;
+      padding: 25px;
+      margin-top: 40px;
+      border-top: 3px solid #ff9800;
+    }
+  </style>
+</head>
+<body>
+</body>
+</html>
+
+
+  <!-- Navbar -->
+  <nav>
+    <h1>Sri Siddhi Caterers</h1>
+    <ul>
+      <li><a onclick="showSection('hero')">Home</a></li>
+      <li><a onclick="showSection('about')">About</a></li>
+      <li><a onclick="showSection('services')">Services</a></li>
+      <li><a onclick="showSection('menu')">Menu</a></li>
+      <li><a onclick="showSection('why')">Why Us</a></li>
+      <li><a onclick="showSection('licenses')">Licenses</a></li>
+      <li><a onclick="showSection('contact')">Contact</a></li>
+    </ul>
+  </nav>
+  <!-- Hero -->
+  <header id="hero">
+    <img src="flogo.png" alt="Sri Siddhi Caterers Logo">
+    <h2>Serving Taste, Spreading Happiness</h2>
+    <p>Redefining Catering | Tradition with a Modern Touch</p>
+    <button class="btn" onclick="showSection('contact')">Book Us Now</button>
+  </header>
+
+  <!-- About -->
+  <section id="about"  style="background:#fff3e0; padding:80px 20px;">
+  <h2>About Us</h2>
+  <h3 style="color:#ff9800; margin-bottom:20px;">Crafting Moments, One Dish at a Time</h3>
+  
+  <p style="font-weight:500;">
+    At Sri Siddhi Caterers, we believe food is not just about taste — 
+    it’s about <em>creating lifelong memories</em>. With years of catering excellence,
+    we bring together traditional flavors and modern presentation to make every event truly special.
+  </p>
+  
+  <div class="features">
+    <div class="feature-box">✅ Licensed & Certified Caterers</div>
+    <div class="feature-box">⭐ 15+ Years of Experience</div>
+    <div class="feature-box">👨‍🍳 Professional Chefs & Service Staff</div>
+    <div class="feature-box">🍽️ Customized Menus for Every Occasion</div>
+    <div class="feature-box">🛡️ Hygiene, Freshness & Quality Guaranteed</div>
+    <div class="feature-box">🎉 From Family Functions to Corporate Events</div>
+  </div>
+
+  <p style="max-width:700px; margin:20px auto; font-style:italic; color:#555;">
+    "Sri Siddhi Caterers made our wedding celebration unforgettable – delicious food, perfect service, and attention to every detail." – Happy Client
+  </p>
+
+  <button class="btn" style="margin-top:30px;" onclick="showSection('contact')">
+    Book Your Event With Us
+  </button>
+</section>
+
+
+  <!-- Services -->
+ <section id="services" style="background:#fff3e0; padding:80px 20px;">
+  <h2 style="color:#ff9800; margin-bottom:1px; text-align:center;">Our Services</h2>
+  
+  <p style="font-weight:500; text-align:center; max-width:1200px; margin:5px auto 25px; font-size:1.15rem; color:#555;">
+    From corporate events to private celebrations, Sri Siddhi Caterers provides customized catering solutions for every occasion. Our team ensures quality, taste, and timely service for an unforgettable experience.
+  </p>
+
+  <div class="services" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,2fr)); gap:10px; max-width:1200px; margin:auto;">
+    <div class="card" style="background:#fff;"><img src="corporate Event.png"><h3>Corporate Catering</h3></div>
+    <div class="card" style="background:#fff;"><img src="officelunch.png"><h3>Office Lunch</h3></div>
+    <div class="card" style="background:#fff;"><img src="Wedding.png"><h3>Wedding Functions</h3></div>
+    <div class="card" style="background:#fff;"><img src="Outdore.png"><h3>Festivals & Celebrations</h3></div>
+    <div class="card" style="background:#fff;"><img src="Birthday.png"><h3>Birthday Parties</h3></div>
+    <div class="card" style="background:#fff;"><img src="Aniversary.jpeg"><h3>Anniversaries</h3></div>
+    <div class="card" style="background:#fff;"><img src="Private.jpeg"><h3>Private Parties</h3></div>
+    <div class="card" style="background:#fff;"><img src="Housing.png"><h3>Housewarming & Special Functions</h3></div>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <button class="btn" onclick="showSection('contact')">Book a Service</button>
+  </div>
+</section>
+
+
+
+<!-- Menu -->
+<section id="menu" style="background-color:#fff3e0; text-align:center; color:#333;">
+  <h2>Menu Highlights</h2>
+  <p style="font-weight:500; font-size:1.3rem; margin-bottom:40px;">
+    Delight in Every Bite — A Culinary Experience Curated Just for You
+  </p>
+
+  <div class="menu" style="max-width:1200px; margin:auto; display:grid; grid-template-columns:repeat(4, 1fr); gap:25px; text-align:center;">
+
+    <div class="menu-item" style="background:#fff;padding:20px;border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+      <img src="Breakkkk.png" alt="Breakfast">
+      <h3>BREAKFAST & SNACKS</h3>
+      <p>Idli, Vada, Dosa, Rice Bath, Upma, Poori-Sabji, Sandwiches & more</p>
+    </div>
+
+    <div class="menu-item" style="background:#fff;padding:20px;border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+      <img src="lunchhh.png" alt="Lunch">
+      <h3>LUNCH & DINNER</h3>
+      <p>Chapathi, Rice, Dal, Sambar, Rasam, Curd Rice, Veg Gravies & more</p>
+    </div>
+
+    <div class="menu-item" style="background:#fff;padding:20px;border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+      <img src="Speccc.png" alt="Specialtties">
+      <h3>SPECIALTIES</h3>
+      <p>Authentic South Indian Meals, Biryani, Fried Rice, Chinese Starters & more</p>
+    </div>
+
+    <div class="menu-item" style="background:#fff;padding:20px;border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+      <img src="ICCCCC.png" alt="Add-Ons">
+      <h3>ADD-ONS</h3>
+      <p>Tea, Coffee, Juices, Sweets, Ice Creams & more</p>
+    </div>
+
+  </div>
+
+  <p style="margin-top:30px; font-weight:500; font-size:1.1rem;">
+    Each dish is crafted with care, using the freshest ingredients to make your celebrations truly unforgettable.
+  </p>
+
+    <div style="text-align:center; margin-top:40px;">
+    <button class="btn" onclick="showSection('contact')">Order Now</button>
+  </div>
+</section>
+
+
+
+
+
+<!-- Why Us -->
+<section id="why" style="padding:80px 20px; background:#fff8e1; text-align:center;">
+  <img src="flogo.png" alt="Sri Siddhi Caterers Logo" style="
+    width:700px; 
+    opacity:0.2; 
+    position:absolute; 
+    top:150px; 
+    left:50%; 
+    transform:translateX(-50%);
+    z-index:0;
+  ">
+  <h2 style="color:#ff9800; margin-bottom:40px;">Why Choose Us?</h2>
+
+  <div class="features" style="max-width:1200px; margin:auto; display:grid; grid-template-columns:repeat(6,1fr); gap:20px; text-align:center;">
+
+    <div class="feature-box" style="background:#ffe0b2; padding:20px; border-radius:15px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 6px 15px rgba(0,0,0,0.1);">
+      <img src="c1.png" alt="Fresh Ingredients" style="width:60px; margin-bottom:10px; opacity:0.9;">
+      <h3 style="font-size:1rem; font-weight:600;">Fresh & High-Quality Ingredients</h3>
+    </div>
+
+    <div class="feature-box" style="background:#ffe0b2; padding:20px; border-radius:15px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 6px 15px rgba(0,0,0,0.1);">
+      <img src="c2.png" alt="Hygienic Kitchen" style="width:60px; margin-bottom:10px; opacity:0.9;">
+      <h3 style="font-size:1rem; font-weight:600;">Hygienic & Modern Kitchen Facilities</h3>
+    </div>
+
+    <div class="feature-box" style="background:#ffe0b2; padding:20px; border-radius:15px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 6px 15px rgba(0,0,0,0.1);">
+      <img src="c3.png" alt="On-Time Delivery" style="width:60px; margin-bottom:10px; opacity:0.9;">
+      <h3 style="font-size:1rem; font-weight:600;">On-Time Delivery</h3>
+    </div>
+
+    <div class="feature-box" style="background:#ffe0b2; padding:20px; border-radius:15px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 6px 15px rgba(0,0,0,0.1);">
+      <img src="c4.png" alt="Experienced Staff" style="width:60px; margin-bottom:10px; opacity:0.9;">
+      <h3 style="font-size:1rem; font-weight:600;">Experienced Chefs & Trained Service Staff</h3>
+    </div>
+
+    <div class="feature-box" style="background:#ffe0b2; padding:20px; border-radius:15px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 6px 15px rgba(0,0,0,0.1);">
+      <img src="c5.png" alt="Affordable Packages" style="width:60px; margin-bottom:10px; opacity:0.9;">
+      <h3 style="font-size:1rem; font-weight:600;">Affordable & Flexible Packages</h3>
+    </div>
+
+    <div class="feature-box" style="background:#ffe0b2; padding:20px; border-radius:15px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 6px 15px rgba(0,0,0,0.1);">
+      <img src="c5.png" alt="24/7 Service" style="width:60px; margin-bottom:10px; opacity:0.9;">
+      <h3 style="font-size:1rem; font-weight:600;">24/7 Services</h3>
+    </div>
+
+  </div>
+
+  <p style="font-weight:700; margin:40px auto 0; font-size:1.2rem; line-height:1.7; color:#333;">
+    At Sri Siddhi Caterers, every dish is prepared with care, passion, and the finest ingredients. Our dedicated team ensures your events are seamless, memorable, and full of flavor, delivering exceptional service every time.
+  </p>
+</section>
+
+<!-- Why Us -->
+<section id="why" style="padding:80px 20px; background:#fff8e1; text-align:center;">
+  <!-- existing why us code here -->
+</section>
+
+<!-- Licenses -->
+<section id="licenses" style="padding:80px 20px; background:#fff3e0; text-align:center;">
+  <h2 style="color:#ff9800; margin-bottom:40px;">Our Licenses</h2>
+  <p style="font-weight:500; font-size:1.2rem; margin-bottom:30px; color:#333;">
+    We are fully certified and licensed to provide catering services with quality and trust.
+  </p>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; max-width:1000px; margin:auto;">
+    <div style="background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+      <img src="licence1_page-0001.jpg" alt="License 1">
+    </div>
+    <div style="background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+      <img src="licence2_page-0001.jpg" alt="License 2">
+    </div>
+    <div style="background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+      <img src="licence3_page-0001.jpg" alt="License 3">
+    </div>
+  </div>
+
+  <div style="margin-top:40px;">
+    <a href="licence2_merged.pdf" 
+       download 
+       class="btn" 
+       style="text-decoration:none; color:white; background:#ff9800;">
+       📄 Download Full License PDF
+    </a>
+  </div>
+</section>
+
+<section id="contact" style="background:#fff3e0; padding:80px 20px; text-align:center; color:#333; position:relative;">
+
+  <!-- Background Logo -->
+  <img src="flogo.png" alt="Sri Siddhi Caterers Logo" style="
+    width:400px; 
+    opacity:0.1; 
+    position:absolute; 
+    top:100px; 
+    left:50%; 
+    transform:translateX(-50%);
+    z-index:0;
+  ">
+
+  <h2 style="color:#ff9800; margin-bottom:40px; position:relative; z-index:1;">Get In Touch</h2>
+  
+  <div style="margin-top:20px; color:#333; position:relative; z-index:1;">
+    <h3 style="color:#d35217;">Working Hours</h3>
+    <p style="color:#d35217; font-weight:500; font-size:1.3rem; margin-bottom:40px;">Monday - Sunday: 8:00 AM – 10:00 PM</p>
+  </div>
+
+  <!-- Intro Paragraph -->
+  <p style="font-weight:500; max-width:800px; margin:0 auto 40px; font-size:1.15rem; color:#333; position:relative; z-index:1;">
+    We'd love to hear from you! Whether you’re planning an event, have a question, or need a custom menu, our team is here to help. Reach out today and let's make your celebration unforgettable.
+  </p>
+  <!-- Horizontal Contact Layout -->
+  <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:25px; max-width:900px; margin:auto; position:relative; z-index:1;">
+    
+    <!-- Email -->
+    <div style="flex:1; min-width:250px; background:#b91d1d; color:white; padding:20px 25px; border-radius:10px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+      <img src="email-icon.jpeg" alt="Email" style="width:40px; margin-bottom:10px;">
+      <h3>Email</h3>
+      <p>srisiddhicaterers@gmail.com</p>
+    </div>
+
+    <!-- Phone -->
+    <div style="flex:1; min-width:250px; background:#7ca5c7; color:white; padding:20px 25px; border-radius:10px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+      <img src="phone-icon.jpg" alt="Phone" style="width:40px; margin-bottom:10px;">
+      <h3>Call Us</h3>
+      <p>81054 88699 / 97669 88273</p>
+    </div>
+
+    <!-- Location -->
+    <div style="flex:1; min-width:250px; background:#257a38; color:white; padding:20px 25px; border-radius:10px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+      <img src="location-icon.jpg" alt="Location" style="width:40px; margin-bottom:10px;">
+      <h3>Visit Us</h3>
+      <p>#296/4, Yellamma Temple Road, Near Balaji Layout, Cipla Main Road, Jigani, Bangalore - 560105</p>
+    </div>
+
+  </div>
+
+  <!-- Quick Action Buttons -->
+  <div style="margin-top:40px; position:relative; z-index:1;">
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=srisiddhicaterers@gmail.com" target="_blank" 
+       style="display:inline-block; margin:10px; padding:12px 25px; background:#ff9800; color:#fff; border-radius:8px; text-decoration:none; font-weight:600;">
+       ✉ Email Us
+    </a>
+
+    <a href="tel:+918105488699" 
+       style="display:inline-block; margin:10px; padding:12px 25px; background:#4CAF50; color:#fff; border-radius:8px; text-decoration:none; font-weight:600;">
+       📞 Call Now
+    </a>
+
+    <a href="https://maps.google.com/?q=#296/4, Yellamma Temple Road, Near Balaji Layout, Cipla Main Road, Jigani, Bangalore - 560105" target="_blank" 
+       style="display:inline-block; margin:10px; padding:12px 25px; background:#2196F3; color:#fff; border-radius:8px; text-decoration:none; font-weight:600;">
+       📍 Find Us
+    </a>
+  </div>
+    <!-- Hover Effect Styles -->
+  <style>
+    .contact-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+  </style>
+</section>
+
+
+
+
+  <script>
+    function showSection(id){
+      // Hide all sections
+      const sections = document.querySelectorAll('section, header');
+      sections.forEach(sec => sec.style.display = 'none');
+      // Show selected section
+      document.getElementById(id).style.display = 'flex';
+      // Scroll to top
+      window.scrollTo(0,0);
+    }
+
+    // Show Hero by default
+    window.onload = () => {
+      showSection('hero');
+    };
+  </script>
+</body>
+</html>
